@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Danh sách hóa đơn</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="/css/app.css" />
+</head>
+
+<body>
+  <div class="topbar">
+    <div class="container-fluid px-4">
+      <div class="topbar-inner d-flex justify-content-between align-items-center">
+        <div class="brand-wrap">
+          <img src="/images/logo_luven.png" alt="Logo" class="brand-logo" />
+          <div>
+            <h1 class="brand-title">LUVEN STORE</h1>
+            <div class="brand-sub">Uy tín - Chất lượng</div>
+          </div>
+        </div>
+
+        <div class="d-flex gap-2">
+          <a href="/dashboard" class="btn btn-light btn-soft">Trang chủ</a>
+          <a href="/logout" class="btn btn-light btn-soft">Đăng xuất</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="main-layout">
+    <aside class="sidebar">
+      <div class="sidebar-title">Menu quản lý</div>
+
+      <a href="/dashboard" class="menu-link">
+        <i class="bi bi-grid-1x2-fill"></i>
+        <span>Trang chủ</span>
+      </a>
+
+      <a href="/san-pham" class="menu-link">
+        <i class="bi bi-box-seam-fill"></i>
+        <span>Quản lý sản phẩm</span>
+      </a>
+
+      <a href="/khach-hang" class="menu-link">
+        <i class="bi bi-people-fill"></i>
+        <span>Quản lý khách hàng</span>
+      </a>
+
+      <a href="/hoa-don" class="menu-link active">
+        <i class="bi bi-receipt-cutoff"></i>
+        <span>Hóa đơn bán hàng</span>
+      </a>
+
+      <a href="/nhap-hang" class="menu-link">
+        <i class="bi bi-truck"></i>
+        <span>Nhập hàng</span>
+      </a>
+
+      <a href="#" class="menu-link">
+        <i class="bi bi-bar-chart-fill"></i>
+        <span>Thống kê</span>
+      </a>
+
+      <div class="sidebar-title mt-4">Hệ thống</div>
+
+      <a href="#" class="menu-link">
+        <i class="bi bi-gear-fill"></i>
+        <span>Cài đặt</span>
+      </a>
+
+      <a href="/logout" class="menu-link">
+        <i class="bi bi-box-arrow-right"></i>
+        <span>Đăng xuất</span>
+      </a>
+    </aside>
+
+    <main class="content-area">
+      <div class="page-card">
+        <div class="page-head">
+          <div>
+            <div class="section-title mb-1">Hóa đơn bán hàng</div>
+            <div class="section-subtitle">Theo dõi các hóa đơn bán hàng và trạng thái thanh toán</div>
+          </div>
+          <a href="/hoa-don/them" class="btn btn-success btn-soft">+ Tạo hóa đơn</a>
+        </div>
+
+        <form action="/hoa-don" method="GET" class="row g-2 mb-3">
+          <div class="col-md-10">
+            <input type="text" name="tuKhoa" class="form-control search-box"
+              placeholder="Tìm theo mã hóa đơn..."
+              value="<%= typeof tuKhoa !== 'undefined' ? tuKhoa : '' %>" />
+          </div>
+          <div class="col-md-2 d-grid">
+            <button type="submit" class="btn btn-primary btn-soft btn-main">Tìm kiếm</button>
+          </div>
+        </form>
+
+        <div class="mb-4">
+          <a href="/hoa-don" class="btn btn-outline-secondary btn-sm btn-soft">Xóa tìm kiếm</a>
+        </div>
+
+        <% if (dsHoaDon.length === 0) { %>
+          <div class="empty-state">Chưa có hóa đơn nào trong hệ thống.</div>
+        <% } else { %>
+          <div class="table-wrap">
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th class="text-center" style="width: 100px;">Mã HD</th>
+                    <th class="text-center" style="width: 200px;">Khách hàng</th>
+                    <th class="text-center" style="width: 150px;">Tổng tiền</th>
+                    <th class="text-center" style="width: 120px;">Trạng thái</th>
+                    <th class="text-center" style="width: 150px;">Người tạo</th>
+                    <th class="text-center" style="width: 120px;">Ngày tạo</th>
+                    <th class="text-center" style="width: 150px;">Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <% dsHoaDon.forEach(hd => { %>
+                    <tr>
+                      <td class="text-center">
+                        <span class="product-code">
+                          <%= hd.maHoaDon %>
+                        </span>
+                      </td>
+
+                      <td class="text-center">
+                        <div class="product-name" title="<%= hd.khachHang.tenKhachHang %>">
+                          <%= hd.khachHang.tenKhachHang %>
+                        </div>
+                      </td>
+
+                      <td class="text-center">
+                        <%= hd.tongTien.toLocaleString('vi-VN') %> VND
+                      </td>
+
+                      <td class="text-center">
+                        <% if (hd.trangThai === 'da_thanh_toan') { %>
+                          <span class="badge bg-success">Đã thanh toán</span>
+                        <% } else if (hd.trangThai === 'chua_thanh_toan') { %>
+                          <span class="badge bg-warning">Chưa thanh toán</span>
+                        <% } else { %>
+                          <span class="badge bg-danger">Đã hủy</span>
+                        <% } %>
+                      </td>
+
+                      <td class="text-center">
+                        <%= hd.nguoiTao.fullName %>
+                      </td>
+
+                      <td class="text-center">
+                        <%= new Date(hd.createdAt).toLocaleDateString('vi-VN') %>
+                      </td>
+
+                      <td class="text-center">
+                        <div class="d-flex gap-1 justify-content-center">
+                          <a href="/hoa-don/<%= hd._id %>" class="btn btn-info btn-sm btn-soft">
+                            <i class="bi bi-eye"></i>
+                          </a>
+
+                          <form
+                            action="/hoa-don/xoa/<%= hd._id %>?_method=DELETE"
+                            method="POST"
+                            style="display:inline-block;"
+                            onsubmit="return confirm('Bạn có chắc muốn xóa hóa đơn này? Tồn kho sẽ được hoàn lại.');"
+                          >
+                            <button type="submit" class="btn btn-danger btn-sm btn-soft">
+                              <i class="bi bi-trash"></i>
+                            </button>
+                          </form>
+                        </div>
+                      </td>
+                    </tr>
+                  <% }) %>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        <% } %>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

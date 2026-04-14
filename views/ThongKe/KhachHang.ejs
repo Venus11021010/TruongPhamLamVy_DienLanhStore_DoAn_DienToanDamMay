@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thống kê khách hàng</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="/css/app.css" />
+</head>
+
+<body>
+  <div class="topbar">
+    <div class="container-fluid px-4">
+      <div class="topbar-inner d-flex justify-content-between align-items-center">
+        <div class="brand-wrap">
+          <img src="/images/logo_luven.png" alt="Logo" class="brand-logo" />
+          <div>
+            <h1 class="brand-title">LUVEN STORE</h1>
+            <div class="brand-sub">Uy tín - Chất lượng</div>
+          </div>
+        </div>
+
+        <div class="d-flex gap-2">
+          <a href="/dashboard" class="btn btn-light btn-soft">Trang chủ</a>
+          <a href="/logout" class="btn btn-light btn-soft">Đăng xuất</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="main-layout">
+    <aside class="sidebar">
+      <div class="sidebar-title">Menu quản lý</div>
+
+      <a href="/dashboard" class="menu-link">
+        <i class="bi bi-grid-1x2-fill"></i>
+        <span>Trang chủ</span>
+      </a>
+
+      <a href="/san-pham" class="menu-link">
+        <i class="bi bi-box-seam-fill"></i>
+        <span>Quản lý sản phẩm</span>
+      </a>
+
+      <a href="/khach-hang" class="menu-link">
+        <i class="bi bi-people-fill"></i>
+        <span>Quản lý khách hàng</span>
+      </a>
+
+      <a href="/hoa-don" class="menu-link">
+        <i class="bi bi-receipt-cutoff"></i>
+        <span>Hóa đơn bán hàng</span>
+      </a>
+
+      <a href="/nhap-hang" class="menu-link">
+        <i class="bi bi-truck"></i>
+        <span>Nhập hàng</span>
+      </a>
+
+      <a href="/thong-ke" class="menu-link active">
+        <i class="bi bi-bar-chart-fill"></i>
+        <span>Thống kê</span>
+      </a>
+
+      <div class="sidebar-title mt-4">Hệ thống</div>
+
+      <a href="#" class="menu-link">
+        <i class="bi bi-gear-fill"></i>
+        <span>Cài đặt</span>
+      </a>
+
+      <a href="/logout" class="menu-link">
+        <i class="bi bi-box-arrow-right"></i>
+        <span>Đăng xuất</span>
+      </a>
+    </aside>
+
+    <main class="content-area">
+      <div class="page-card">
+        <div class="page-head">
+          <div>
+            <div class="section-title mb-1">Thống kê chi tiết khách hàng</div>
+            <div class="section-subtitle">Theo dõi lịch sử mua hàng và giá trị khách hàng</div>
+          </div>
+          <a href="/thong-ke" class="btn btn-outline-primary btn-soft">← Quay lại</a>
+        </div>
+
+        <% if (dsKhachHang.length === 0) { %>
+          <div class="empty-state">Chưa có dữ liệu thống kê khách hàng.</div>
+        <% } else { %>
+          <div class="table-wrap">
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th class="text-center" style="width: 100px;">Mã KH</th>
+                    <th class="text-center" style="width: 200px;">Tên khách hàng</th>
+                    <th class="text-center" style="width: 150px;">Số điện thoại</th>
+                    <th class="text-center" style="width: 150px;">Email</th>
+                    <th class="text-center" style="width: 120px;">Số hóa đơn</th>
+                    <th class="text-center" style="width: 120px;">Đã thanh toán</th>
+                    <th class="text-center" style="width: 150px;">Tổng chi tiêu</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <% dsKhachHang.forEach(kh => { %>
+                    <tr>
+                      <td class="text-center"><%= kh.maKhachHang %></td>
+                      <td class="text-center"><%= kh.tenKhachHang %></td>
+                      <td class="text-center"><%= kh.soDienThoai %></td>
+                      <td class="text-center"><%= kh.email || 'N/A' %></td>
+                      <td class="text-center"><%= kh.soHoaDon %></td>
+                      <td class="text-center"><%= kh.soHoaDonDaThanhToan %></td>
+                      <td class="text-center"><strong><%= (kh.tongTien || 0).toLocaleString('vi-VN') %> VND</strong></td>
+                    </tr>
+                  <% }) %>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        <% } %>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
