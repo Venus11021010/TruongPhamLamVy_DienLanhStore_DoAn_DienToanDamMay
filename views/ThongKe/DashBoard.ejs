@@ -202,17 +202,11 @@
             </div>
 
             <div class="card-body px-4 pb-4">
-              <% if (dsDoanhThu.length===0) { %>
-                <div class="alert alert-warning rounded-4 mb-0">
-                  Không có dữ liệu doanh thu trong khoảng thời gian đã chọn.
-                </div>
-                <% } else { %>
-                  <div style="height: 340px;">
-                    <canvas id="doanhThuChart"></canvas>
-                  </div>
-                  <% } %>
+              <canvas id="doanhThuChart" style="height: 340px;"></canvas>
             </div>
           </div>
+
+          <script id="doanh-thu-json" type="application/json"><%- doanhThuTheoNgay %></script>
 
           <div class="card mb-4">
             <div class="card-header d-flex justify-content-between align-items-center">
@@ -297,25 +291,33 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script>
+    const jsonElement = document.getElementById("doanh-thu-json");
     let doanhThuData = [];
 
     try {
-      doanhThuData = <% - doanhThuTheoNgay %>;
+      doanhThuData = JSON.parse(jsonElement.textContent || "[]");
     } catch (error) {
-      console.log("Lỗi đọc dữ liệu biểu đồ:", error);
+      console.error("Lỗi parse dữ liệu doanh thu:", error);
       doanhThuData = [];
     }
 
-    if (Array.isArray(doanhThuData) && doanhThuData.length > 0) {
-      const canvas = document.getElementById("doanhThuChart");
+    const canvas = document.getElementById("doanhThuChart");
 
-      if (canvas) {
+    if (canvas) {
+      if (!Array.isArray(doanhThuData) || doanhThuData.length === 0) {
+        const wrapper = canvas.parentElement;
+        wrapper.innerHTML = `
+        <div class="alert alert-warning rounded-4 mb-0">
+          Không có dữ liệu doanh thu trong khoảng thời gian đã chọn.
+        </div>
+      `;
+      } else {
         const labels = doanhThuData.map(item => {
           const parts = item._id.split("-");
           return `${parts[2]}/${parts[1]}/${parts[0]}`;
         });
 
-        const data = doanhThuData.map(item => item.tongTien);
+        const data = doanhThuData.map(item => Number(item.tongTien || 0));
 
         const ctx = canvas.getContext("2d");
 
@@ -338,14 +340,6 @@
           options: {
             responsive: true,
             maintainAspectRatio: false,
-            layout: {
-              padding: {
-                top: 8,
-                right: 8,
-                bottom: 0,
-                left: 8
-              }
-            },
             plugins: {
               legend: {
                 display: false
@@ -388,9 +382,6 @@
                 },
                 ticks: {
                   color: "#6b7280",
-                  font: {
-                    size: 12
-                  },
                   callback: function (value) {
                     return Number(value).toLocaleString("vi-VN") + " đ";
                   }
