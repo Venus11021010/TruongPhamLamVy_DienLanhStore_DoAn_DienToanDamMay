@@ -1,5 +1,5 @@
 const express = require("express");
-const { kiemTraDangNhap } = require("../middleware/authMiddleware");
+const { kiemTraDangNhap, kiemTraAdmin } = require("../middleware/authMiddleware");
 const SanPham = require("../models/SanPham");
 const upload = require("../middleware/uploadMiddleware");
 const cloudinary = require("../config/cloudinary");
@@ -274,7 +274,7 @@ router.post(
   }
 );
 
-router.post("/san-pham/xoa/:id", kiemTraDangNhap, async (req, res) => {
+router.post("/san-pham/xoa/:id", kiemTraAdmin, async (req, res) => {
   try {
     await SanPham.findByIdAndDelete(req.params.id);
     res.redirect("/san-pham");

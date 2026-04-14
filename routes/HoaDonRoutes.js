@@ -1,5 +1,5 @@
 const express = require("express");
-const { kiemTraStaff } = require("../middleware/authMiddleware");
+const { kiemTraStaff, kiemTraAdmin } = require("../middleware/authMiddleware");
 const HoaDon = require("../models/HoaDon");
 const KhachHang = require("../models/KhachHang");
 const SanPham = require("../models/SanPham");
@@ -216,7 +216,7 @@ router.put("/hoa-don/:id/trang-thai", kiemTraStaff, async (req, res) => {
 });
 
 // Xóa hóa đơn và hoàn lại tồn kho
-router.delete("/hoa-don/xoa/:id", kiemTraStaff, async (req, res) => {
+router.delete("/hoa-don/xoa/:id", kiemTraAdmin, async (req, res) => {
     try {
         const hoaDon = await HoaDon.findById(req.params.id).populate("chiTietHoaDon.sanPham");
 

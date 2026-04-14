@@ -1,5 +1,5 @@
 const express = require("express");
-const { kiemTraDangNhap } = require("../middleware/authMiddleware");
+const { kiemTraDangNhap, kiemTraAdmin } = require("../middleware/authMiddleware");
 const NhapHang = require("../models/NhapHang");
 const SanPham = require("../models/SanPham");
 const NhaCungCap = require("../models/NhaCungCap");
@@ -156,7 +156,7 @@ router.post("/nhap-hang/them", kiemTraDangNhap, async (req, res) => {
     }
 });
 
-router.post("/nhap-hang/xoa/:id", kiemTraDangNhap, async (req, res) => {
+router.post("/nhap-hang/xoa/:id", kiemTraAdmin, async (req, res) => {
     try {
         const phieuNhapCanXoa = await NhapHang.findById(req.params.id);
 
